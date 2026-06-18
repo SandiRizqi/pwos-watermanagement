@@ -1,0 +1,25 @@
+# =============================================================================
+# Water Management System - 1 image, DB PostgreSQL eksternal.
+# Jalankan: docker compose up -d --build
+# =============================================================================
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: water-management:latest
+    container_name: water-management
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "80:80"          # ganti ke "8080:80" bila ada reverse proxy/SSL di depannya
+    volumes:
+      # Persist file upload (foto monitoring) walau image di-rebuild
+      - storage_data:/var/www/html/api/storage/app/public
+    # Jika DB Postgres berada di host yang sama (bukan container), aktifkan:
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+
+volumes:
+  storage_data:

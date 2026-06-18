@@ -64,13 +64,13 @@ public function index(Request $request)
     $query->when($request->filled('search'), function ($q) use ($request) {
         $search = $request->search;
         $q->where(function ($subQ) use ($search) {
-            $subQ->where('keterangan', 'like', "%{$search}%")
+            $subQ->where('keterangan', 'ilike', "%{$search}%")
                   ->orWhereHas('lokasi', function ($loc) use ($search) {
-                      $loc->where('blok', 'like', "%{$search}%")
-                          ->orWhere('afdeling', 'like', "%{$search}%");
+                      $loc->where('blok', 'ilike', "%{$search}%")
+                          ->orWhere('afdeling', 'ilike', "%{$search}%");
                   })
                   ->orWhereHas('karyawan', function ($kar) use ($search) {
-                      $kar->where('nama', 'like', "%{$search}%");
+                      $kar->where('nama', 'ilike', "%{$search}%");
                   });
         });
     });

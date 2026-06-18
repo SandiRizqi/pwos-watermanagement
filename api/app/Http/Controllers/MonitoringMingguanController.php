@@ -18,10 +18,10 @@ class MonitoringMingguanController extends Controller
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
-                $q->where('keterangan', 'like', "%{$search}%")
+                $q->where('keterangan', 'ilike', "%{$search}%")
                   ->orWhereHas('lokasi', function($loc) use ($search) {
-                      $loc->where('blok', 'like', "%{$search}%")
-                          ->orWhere('afdeling', 'like', "%{$search}%");
+                      $loc->where('blok', 'ilike', "%{$search}%")
+                          ->orWhere('afdeling', 'ilike', "%{$search}%");
                   });
             });
         }

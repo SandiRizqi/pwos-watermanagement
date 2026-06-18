@@ -21,8 +21,8 @@ class LokasiController extends Controller
 
 
         if ($request->filled('search')) {
-            $query->where('blok', 'like', '%' . $request->search . '%');
-            $query->orWhere('afdeling', 'like', '%' . $request->search . '%');
+            $query->where('blok', 'ilike', '%' . $request->search . '%');
+            $query->orWhere('afdeling', 'ilike', '%' . $request->search . '%');
         }
 
         $data = $query->paginate(10); // sesuaikan pagination

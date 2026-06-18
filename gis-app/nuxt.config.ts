@@ -4,5 +4,6 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
     css: ['~/assets/css/main.css'],
 
-  modules: ['@nuxtjs/color-mode', '@nuxt/ui', '@nuxtjs/leaflet']
-})
+  runtimeConfig: {
+    public: {
+      // Base host Laravel API (t

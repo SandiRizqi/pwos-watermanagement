@@ -28,8 +28,8 @@ class AnalyticsController extends Controller
         $query = Lokasi::query()->whereIn('id', $activeIds);
 
         if ($request->filled('search')) {
-            $query->where(fn($q) => $q->where('blok', 'like', "%{$request->search}%")
-                  ->orWhere('afdeling', 'like', "%{$request->search}%"));
+            $query->where(fn($q) => $q->where('blok', 'ilike', "%{$request->search}%")
+                  ->orWhere('afdeling', 'ilike', "%{$request->search}%"));
         }
 
         $paginator = $query->paginate(10);
@@ -266,7 +266,7 @@ public function countMonitoring(Request $request)
         $startDate = now()->subDays($days - 1)->startOfDay();
         $raw = MonitoringHarian::whereBetween('tanggal', [$startDate, now()])
             ->when($id_lokasi, fn($q) => $q->where('id_lokasi', $id_lokasi))
-            ->select(DB::raw('DATE(tanggal) as date'), DB::raw('AVG(rata_rata_skor) as avg_score'))
+            ->select(DB::raw('tanggal::date as date'), DB::raw('AVG(rata_rata_skor) as avg_score'))
             ->groupBy('date')->orderBy('date', 'asc')->get();
 
         $labels = []; $values = [];
@@ -328,7 +328,7 @@ public function countMonitoring(Request $request)
         $data = WaterLevel::where('tanggal', '>=', $startDate)
             ->when($request->id_lokasi, fn($q) => $q->where('id_lokasi', $request->id_lokasi))
             ->select(
-                DB::raw('DATE(tanggal) as date'),
+                DB::raw('tanggal::date as date'),
                 DB::raw('AVG(tinggi_level_air) as val')
             )
             ->groupBy('date')

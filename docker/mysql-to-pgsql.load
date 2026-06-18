@@ -1,0 +1,23 @@
+/*
+ * pgloader: salin DATA dari MySQL (dump lama) ke PostgreSQL.
+ * Skema sudah dibuat oleh "php artisan migrate", jadi: data only + tanpa buat tabel.
+ *
+ * Pakai:
+ *   pgloader docker/mysql-to-pgsql.load
+ * Sesuaikan kredensial di bawah.
+ */
+LOAD DATABASE
+     FROM     mysql://root:@127.0.0.1:3306/water_management_api
+     INTO postgresql://postgres:PASSWORD@PGHOST:5432/water_management
+
+ WITH data only,
+      create no tables,
+      reset sequences,
+      disable triggers,
+      preserve index names
+
+  SET work_mem to '64MB', maintenance_work_mem to '256MB'
+
+ EXCLUDING TABLE NAMES MATCHING 'migrations', 'cache', 'cache_locks',
+      'jobs', 'job_batches', 'failed_jobs', 'sessions', 'password_reset_tokens'
+;

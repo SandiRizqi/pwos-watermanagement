@@ -22,10 +22,10 @@ class WaterLevelMasterController extends Controller
         $query = WaterLevelMaster::with('lokasi');
 
         if ($request->filled('search')) {
-            $query->where('no_wl', 'like', '%' . $request->search . '%')
+            $query->where('no_wl', 'ilike', '%' . $request->search . '%')
                   ->orWhereHas('lokasi', function($q) use ($request) {
-                      $q->where('afdeling', 'like', '%' . $request->search . '%')
-                        ->orWhere('blok', 'like', '%' . $request->search . '%');
+                      $q->where('afdeling', 'ilike', '%' . $request->search . '%')
+                        ->orWhere('blok', 'ilike', '%' . $request->search . '%');
                   });
         }
 

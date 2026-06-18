@@ -22,10 +22,10 @@ class InfrastructureMasterController extends Controller
 
         if ($request->filled('search')) {
             $query->where(function($q) use ($request) {
-                $q->where('id_object', 'like', '%' . $request->search . '%')
+                $q->where('id_object', 'ilike', '%' . $request->search . '%')
                   ->orWhereHas('lokasi', function($l) use ($request) {
-                      $l->where('afdeling', 'like', '%' . $request->search . '%')
-                        ->orWhere('blok', 'like', '%' . $request->search . '%');
+                      $l->where('afdeling', 'ilike', '%' . $request->search . '%')
+                        ->orWhere('blok', 'ilike', '%' . $request->search . '%');
                   });
             });
         }

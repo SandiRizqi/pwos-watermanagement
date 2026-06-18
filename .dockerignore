@@ -1,0 +1,27 @@
+# Git & docs
+.git
+.gitignore
+*.md
+
+# Database dumps (jangan masuk image)
+*.sql
+
+# Node
+**/node_modules
+**/.nuxt
+**/.output
+**/dist
+
+# Laravel
+api/vendor
+api/.env
+api/storage/logs/*
+api/storage/framework/cache/*
+api/storage/framework/sessions/*
+api/storage/framework/views/*
+
+# Mobile (tidak ikut di-deploy ke server)
+mobile-app
+
+# Env aktif
+.env

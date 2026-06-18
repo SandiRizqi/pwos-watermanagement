@@ -46,7 +46,7 @@ class SkoringHarianController extends Controller
                 'lokasi.afdeling',
                 'lokasi.blok',
                 // PENTING: Ambil tanggal saja (abaikan jam) agar grouping valid
-                DB::raw('DATE(monitoring_harian.tanggal) as tanggal_only'), 
+                DB::raw('monitoring_harian.tanggal::date as tanggal_only'), 
                 DB::raw("COUNT(monitoring_harian.id) as frekuensi_harian"),
                 DB::raw("$sqlTotalScore as calculated_score") 
             );
@@ -55,8 +55,8 @@ class SkoringHarianController extends Controller
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
-                $q->where('lokasi.blok', 'like', "%{$search}%")
-                  ->orWhere('lokasi.afdeling', 'like', "%{$search}%");
+                $q->where('lokasi.blok', 'ilike', "%{$search}%")
+                  ->orWhere('lokasi.afdeling', 'ilike', "%{$search}%");
             });
         }
         
@@ -70,7 +70,7 @@ class SkoringHarianController extends Controller
             'monitoring_harian.id_lokasi',
             'lokasi.afdeling',
             'lokasi.blok',
-            DB::raw('DATE(monitoring_harian.tanggal)')
+            DB::raw('monitoring_harian.tanggal::date')
         );
 
         // 6. Filtering (HAVING) berdasarkan Skor Hasil Hitungan

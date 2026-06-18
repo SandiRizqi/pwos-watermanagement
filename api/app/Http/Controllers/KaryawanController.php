@@ -22,8 +22,8 @@ class KaryawanController extends Controller
 
 
     if ($request->filled('search')) {
-        $query->where('nama', 'like', '%' . $request->search . '%');
-        $query->orWhere('jabatan', 'like', '%' . $request->search . '%');
+        $query->where('nama', 'ilike', '%' . $request->search . '%');
+        $query->orWhere('jabatan', 'ilike', '%' . $request->search . '%');
     }
     if ($request->filled('jabatan')) {
         $query->where('jabatan', $request->jabatan);

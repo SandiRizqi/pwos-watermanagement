@@ -48,7 +48,7 @@
       <div class="absolute top-0 left-0 bg-black/60 text-[8px] text-white px-1.5 py-0.5 rounded-br-md z-10 font-bold uppercase tracking-tighter">Sebelum</div>
       <div class="rounded-lg overflow-hidden border border-slate-200 shadow-sm bg-slate-100 h-36">
         <img 
-          :src="`https://api.palmwateros-tap.com/storage/${getCurrentData(feature).foto_path}`"
+          :src="`${apiBase}/storage/${getCurrentData(feature).foto_path}`"
           alt="Foto Sebelum" 
           class="w-full h-full object-cover"
           @error="$event.target.closest('.relative').style.display='none'"
@@ -60,7 +60,7 @@
       <div class="absolute top-0 left-0 bg-green-600 text-[8px] text-white px-1.5 py-0.5 rounded-br-md z-10 font-bold uppercase tracking-tighter">Sesudah</div>
       <div class="rounded-lg overflow-hidden border border-green-200 shadow-sm bg-slate-100 h-36">
         <img 
-          :src="`https://api.palmwateros-tap.com/storage/${getCurrentData(feature).foto_after}`"
+          :src="`${apiBase}/storage/${getCurrentData(feature).foto_after}`"
           alt="Foto Sesudah" 
           class="w-full h-full object-cover"
           @error="$event.target.closest('.relative').style.display='none'"
@@ -96,6 +96,7 @@
 </template>
 
 <script setup>
+const apiBase = useRuntimeConfig().public.apiBase
 import { computed, ref, watch, onUnmounted, nextTick } from 'vue'
 import { LLayerGroup, LMarker, LPopup, LTooltip } from '@vue-leaflet/vue-leaflet'
 import L from 'leaflet' 
@@ -145,7 +146,7 @@ const fetchInfraStatus = async () => {
     const m = props.selectedMonth || ''
     const y = props.selectedYear || ''
     
-    const response = await fetch(`https://api.palmwateros-tap.com/api/gis/cek-infra?month=${m}&year=${y}`) 
+    const response = await fetch(`${apiBase}/api/gis/cek-infra?month=${m}&year=${y}`) 
     if (isUnmounted.value) return; 
 
     const result = await response.json()

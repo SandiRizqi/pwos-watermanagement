@@ -141,7 +141,7 @@
          class="relative group h-32"
          :class="{'col-span-2': !pointApiData[point.uniqueId].foto_after}">
       
-      <img :src="`https://api.palmwateros-tap.com/storage/${pointApiData[point.uniqueId].foto_path}`"
+      <img :src="`${apiBase}/storage/${pointApiData[point.uniqueId].foto_path}`"
            class="w-full h-full object-cover" 
            alt="Foto Before" />
       
@@ -149,7 +149,7 @@
         Before
       </span>
 
-      <a :href="`https://api.palmwateros-tap.com/storage/${pointApiData[point.uniqueId].foto_path}`"
+      <a :href="`${apiBase}/storage/${pointApiData[point.uniqueId].foto_path}`"
          target="_blank"
          class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center z-20">
         <span class="text-[10px] text-white font-bold bg-white/20 border border-white/50 px-3 py-1 rounded backdrop-blur-sm">
@@ -162,7 +162,7 @@
          class="relative group h-32"
          :class="{'col-span-2': !pointApiData[point.uniqueId].foto_path}">
       
-      <img :src="`https://api.palmwateros-tap.com/storage/${pointApiData[point.uniqueId].foto_after}`"
+      <img :src="`${apiBase}/storage/${pointApiData[point.uniqueId].foto_after}`"
            class="w-full h-full object-cover" 
            alt="Foto After" />
            
@@ -170,7 +170,7 @@
         After
       </span>
 
-      <a :href="`https://api.palmwateros-tap.com/storage/${pointApiData[point.uniqueId].foto_after}`"
+      <a :href="`${apiBase}/storage/${pointApiData[point.uniqueId].foto_after}`"
          target="_blank"
          class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center z-20">
         <span class="text-[10px] text-white font-bold bg-white/20 border border-white/50 px-3 py-1 rounded backdrop-blur-sm">
@@ -211,6 +211,7 @@
 </template>
 
 <script setup>
+const apiBase = useRuntimeConfig().public.apiBase
 import { ref, onMounted, onUnmounted, computed, watch, nextTick, shallowRef } from 'vue'
 import { LLayerGroup, LPolygon, LPopup, LTooltip, LMarker } from '@vue-leaflet/vue-leaflet'
 import L from 'leaflet'
@@ -293,7 +294,7 @@ const handlePointClick = async (point, e) => {
 
   pointLoadingStates.value[point.uniqueId] = true
   try {
-    const url = `https://api.palmwateros-tap.com/api/gis/detail-monitoring/${point.id_monitoring}`
+    const url = `${apiBase}/api/gis/detail-monitoring/${point.id_monitoring}`
     const res = await fetch(url)
     if (isUnmounted.value) return;
     const result = await res.json()
@@ -395,7 +396,7 @@ const fetchAllStatus = async () => {
   isLoading.value = true
   
   try {
-    const url = `https://api.palmwateros-tap.com/api/gis/all-status?month=${props.selectedMonth}&year=${props.selectedYear}`
+    const url = `${apiBase}/api/gis/all-status?month=${props.selectedMonth}&year=${props.selectedYear}`
     const res = await fetch(url)
     if (isUnmounted.value) return;
     

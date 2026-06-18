@@ -38,7 +38,7 @@
           <div v-else>
             <div v-if="item.foto_path" class="mb-2 rounded-lg overflow-hidden border border-slate-200 shadow-sm relative bg-slate-100">
                <img 
-                 :src="`https://api.palmwateros-tap.com/storage/${item.foto_path}`" 
+                 :src="`${apiBase}/storage/${item.foto_path}`" 
                  alt="Kondisi Air" 
                  class="w-full h-36 object-cover"
                  @error="item.foto_path = null"
@@ -78,6 +78,7 @@
 </template>
 
 <script setup>
+const apiBase = useRuntimeConfig().public.apiBase
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
 import { LLayerGroup, LMarker, LPopup, LTooltip } from '@vue-leaflet/vue-leaflet'
 import L from 'leaflet' 
@@ -115,7 +116,7 @@ const fetchWaterStatus = async () => {
     const m = props.selectedMonth || ''
     const y = props.selectedYear || ''
     
-    const response = await fetch(`https://api.palmwateros-tap.com/api/gis/cek-water-level?month=${m}&year=${y}`)
+    const response = await fetch(`${apiBase}/api/gis/cek-water-level?month=${m}&year=${y}`)
     
     if (isUnmounted.value) return; // GUARD 3: Cek lagi setelah await
 

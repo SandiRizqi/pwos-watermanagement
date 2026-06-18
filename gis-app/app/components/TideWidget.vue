@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const apiBase = useRuntimeConfig().public.apiBase
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
 
@@ -111,7 +112,7 @@ const fetchTideData = async () => {
   errorMsg.value = null
   
   try {
-    const { data } = await axios.get<RawTideResponse[]>('https://api.palmwateros-tap.com/api/gis/tide-samarinda')
+    const { data } = await axios.get<RawTideResponse[]>(`${apiBase}/api/gis/tide-samarinda`)
     
     if (!Array.isArray(data)) throw new Error("Format data tidak valid")
 
