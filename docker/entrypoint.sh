@@ -25,5 +25,21 @@ if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
   php artisan migrate --force || echo "[entrypoint] WARNING: migrate gagal, cek koneksi DB."
 fi
 
+# Impor data awal bila IMPORT_DATA=true (default: false).
+# Pengaman: hanya impor jika tabel 'lokasi' masih kosong (anti-dobel).
+if [ "${IMPORT_DATA:-false}" = "true" ] && [ -f /var/www/html/import-data-pgsql.sql ]; then
+  export PGPASSWORD="${DB_PASSWORD}"
+  PSQL="psql -h ${DB_HOST} -p ${DB_PORT:-5432} -U ${DB_USERNAME} -d ${DB_DATABASE} -t -A"
+  ROWS=$($PSQL -c "SELECT COUNT(*) FROM lokasi;" 2>/dev/null || echo "err")
+  if [ "$ROWS" = "0" ]; then
+    echo "[entrypoint] Mengimpor data awal ke PostgreSQL..."
+    $PSQL -v ON_ERROR_STOP=1 -f /var/www/html/import-data-pgsql.sql \
+      && echo "[entrypoint] Impor data selesai." \
+      || echo "[entrypoint] WARNING: impor data gagal, cek log di atas."
+  else
+    echo "[entrypoint] Lewati impor: tabel 'lokasi' sudah berisi data (${ROWS} baris)."
+  fi
+fi
+
 echo "[entrypoint] Siap. Menyalakan PHP-FPM + Nginx..."
 exec "$@"

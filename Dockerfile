@@ -36,11 +36,11 @@ COPY api/ ./
 RUN composer dump-autoload --optimize --no-dev
 
 # ---------- Stage 4: Runtime (Nginx + PHP-FPM) ----------
-FROM php:8.2-fpm-bookworm AS app
+FROM php:8.3-fpm-bookworm AS app
 
 # Dependencies sistem + ekstensi PHP (termasuk pdo_pgsql untuk PostgreSQL)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        nginx supervisor \
+        nginx supervisor postgresql-client \
         libpq-dev libzip-dev libpng-dev libonig-dev libxml2-dev \
         zip unzip \
     && docker-php-ext-install -j"$(nproc)" \
@@ -60,6 +60,7 @@ COPY --from=gis-build       /app/.output/public /var/www/html/gis-root/gis
 COPY docker/nginx.conf       /etc/nginx/sites-available/default
 COPY docker/supervisord.conf /etc/supervisor/conf.d/app.conf
 COPY docker/entrypoint.sh    /usr/local/bin/entrypoint.sh
+COPY docker/import-data-pgsql.sql /var/www/html/import-data-pgsql.sql
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 # Permission storage & cache Laravel

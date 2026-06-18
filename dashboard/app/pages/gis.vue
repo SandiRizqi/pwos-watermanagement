@@ -32,7 +32,7 @@
 
       <div class="mt-8">
         <a 
-          href="https://gis.palmwateros-tap.com" 
+          href="/gis/"
           class="group inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 transition duration-300 ease-in-out shadow-lg hover:shadow-emerald-200 hover:-translate-y-1"
         >
           Ke Sistem WEB GIS Sekarang
@@ -69,7 +69,7 @@ onMounted(() => {
 
   // Redirect setelah 3 detik
   setTimeout(() => {
-    window.location.href = 'https://gis.palmwateros-tap.com';
+    window.location.href = '/gis/';
   }, 3000);
 })
 </script>

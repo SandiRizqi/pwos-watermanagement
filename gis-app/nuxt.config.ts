@@ -6,4 +6,10 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      // Base host Laravel API (t
+      // Base host Laravel API (tanpa trailing slash). Path /api dan /storage ditambahkan di komponen.
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'https://api.palmwateros-tap.com'
+    }
+  },
+
+  modules: ['@nuxtjs/color-mode', '@nuxt/ui', '@nuxtjs/leaflet']
+})

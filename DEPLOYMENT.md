@@ -57,30 +57,50 @@ tidak perlu di-build ulang saat domain berubah.
 
 ## Mengisi data lama (MySQL dump → PostgreSQL)
 
-Skema dibuat oleh `php artisan migrate`. Yang perlu dipindah hanya **data**-nya dari dump MySQL
-(`rify1129_water-management*.sql`). Cara paling andal pakai **pgloader**:
+> **PENTING:** `docker compose up` hanya membuat **skema** (`php artisan migrate`).
+> Data TIDAK ikut otomatis kecuali kamu mengaktifkannya. Inilah kenapa setelah deploy
+> tabelnya kosong. Pilih salah satu cara di bawah.
 
-1. Restore dump ke MySQL sementara (sekali pakai):
+Data sudah dikonversi ke PostgreSQL dan tersimpan di `docker/import-data-pgsql.sql`
+(data-only, urutan FK benar, reset sequence). Tabel sistem (migrations, cache, sessions,
+jobs) sengaja dilewati.
 
-   ```bash
-   docker run -d --name tmp-mysql -e MYSQL_ALLOW_EMPTY_PASSWORD=1 \
-     -e MYSQL_DATABASE=water_management_api -p 3306:3306 mysql:8
-   docker exec -i tmp-mysql mysql water_management_api < rify1129_water-management-2.sql
+### Cara A — Otomatis lewat container (paling mudah)
+
+1. Di `.env`, set:
+
+   ```
+   IMPORT_DATA=true
    ```
 
-2. Pastikan skema Postgres sudah ada (sudah otomatis dari langkah Deploy `migrate`).
-
-3. Jalankan pgloader (sesuaikan kredensial di `docker/mysql-to-pgsql.load`):
+2. Jalankan ulang:
 
    ```bash
-   docker run --rm -v "$PWD/docker:/work" --network host \
-     dimitri/pgloader:latest pgloader /work/mysql-to-pgsql.load
+   docker compose up -d --build
    ```
 
-   File `.load` sudah diset: **data only**, tidak membuat tabel, reset sequence (auto-increment),
-   dan melewati tabel sistem (`migrations`, `sessions`, `jobs`, dll).
+   Entrypoint akan mengimpor data **hanya jika tabel `lokasi` masih kosong** (aman dari dobel).
+   Setelah berhasil, kembalikan `IMPORT_DATA=false`.
 
-4. Hapus MySQL sementara: `docker rm -f tmp-mysql`.
+### Cara B — Manual dengan psql (satu perintah)
+
+Dari mesin yang bisa menjangkau Postgres-mu:
+
+```bash
+psql -h DB_HOST -p 5432 -U DB_USERNAME -d DB_DATABASE \
+  -v ON_ERROR_STOP=1 -f docker/import-data-pgsql.sql
+```
+
+atau lewat container yang sudah punya `psql`:
+
+```bash
+docker compose exec app \
+  psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USERNAME" -d "$DB_DATABASE" \
+  -v ON_ERROR_STOP=1 -f /var/www/html/import-data-pgsql.sql
+```
+
+> Jika perlu generate ulang file ini dari dump baru, lihat alternatif **pgloader**
+> di `docker/mysql-to-pgsql.load`.
 
 ## Reverse proxy & HTTPS
 
