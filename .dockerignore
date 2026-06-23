@@ -24,4 +24,3 @@ api/storage/framework/views/*
 mobile-app
 
 # Env aktif
-.env
